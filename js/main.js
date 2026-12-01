@@ -22,7 +22,9 @@ import { initFaq } from "./faq.js";
 import { initVisit } from "./visit.js";
 import { initCarousel } from "./carousel.js";
 import { initReveal } from "./reveal.js";
+import { bindSiteData } from "./site-bind.js";
 
+bindSiteData();
 initMotion();
 initErrors();
 

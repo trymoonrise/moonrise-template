@@ -1,0 +1,272 @@
+/**
+ * Apply js/site-data.js into marked DOM hooks (data-ms-field / data-ms-list).
+ * Safe to run on a filled page: empty lists hide their sections.
+ */
+
+import { siteData } from "./site-data.js";
+
+function text(el, value) {
+  if (!el) return;
+  el.textContent = value == null ? "" : String(value);
+}
+
+function attr(el, name, value) {
+  if (!el) return;
+  if (value == null || value === "") el.removeAttribute(name);
+  else el.setAttribute(name, String(value));
+}
+
+function phoneHref(tel, phone) {
+  const digits = String(tel || "").replace(/\D/g, "") || String(phone || "").replace(/\D/g, "");
+  return digits ? "tel:+" + digits.replace(/^\+/, "") : "#visit";
+}
+
+function mapsEmbed(address, mapsUrl, existing) {
+  if (existing) return existing;
+  const q = String(address || mapsUrl || "").trim();
+  if (!q) return "";
+  return "https://maps.google.com/maps?q=" + encodeURIComponent(q) + "&z=16&output=embed";
+}
+
+function setField(root, key, value) {
+  root.querySelectorAll('[data-ms-field="' + key + '"]').forEach((el) => {
+    const as = el.getAttribute("data-ms-as") || "text";
+    if (as === "html") el.innerHTML = value == null ? "" : String(value);
+    else if (as === "href") attr(el, "href", value);
+    else if (as === "src") attr(el, "src", value);
+    else if (as === "alt") attr(el, "alt", value);
+    else if (as === "content") attr(el, "content", value);
+    else text(el, value);
+  });
+}
+
+function renderHours(root, hours) {
+  const host = root.querySelector('[data-ms-list="hours"]');
+  if (!host) return;
+  host.replaceChildren();
+  (hours || []).forEach((row) => {
+    const li = document.createElement("li");
+    const day = document.createElement("span");
+    const time = document.createElement("span");
+    day.textContent = row.days || row.label || "";
+    time.textContent = row.hours || row.value || "";
+    li.append(day, time);
+    host.appendChild(li);
+  });
+  const wrap = host.closest("[data-ms-hours-wrap]") || host;
+  if (wrap) wrap.hidden = !(hours && hours.length);
+}
+
+function renderServices(root, services) {
+  const grid = root.querySelector('[data-ms-list="services"]');
+  const catalog = root.querySelector('[data-ms-list="service-catalog"]');
+  if (grid) {
+    grid.replaceChildren();
+    (services || []).forEach((svc) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "browse-item";
+      btn.setAttribute("data-service", svc.id);
+      btn.setAttribute("aria-haspopup", "dialog");
+      btn.innerHTML =
+        '<span class="browse-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/></svg></span>' +
+        "<span></span><span class=\"browse-arrow\" aria-hidden=\"true\"></span>";
+      btn.querySelector("span:nth-child(2)").textContent = svc.label || svc.title || "Service";
+      grid.appendChild(btn);
+    });
+  }
+  if (catalog) {
+    catalog.replaceChildren();
+    const h3 = document.createElement("h3");
+    h3.textContent = "Service details";
+    catalog.appendChild(h3);
+    (services || []).forEach((svc) => {
+      const article = document.createElement("article");
+      const h4 = document.createElement("h4");
+      h4.textContent = svc.title || svc.label || "Service";
+      const p = document.createElement("p");
+      p.textContent = svc.copy || "";
+      const ul = document.createElement("ul");
+      (svc.points || []).forEach((point) => {
+        const li = document.createElement("li");
+        li.textContent = point;
+        ul.appendChild(li);
+      });
+      article.append(h4, p, ul);
+      catalog.appendChild(article);
+    });
+  }
+}
+
+function renderGallery(root, gallery) {
+  const host = root.querySelector('[data-ms-list="gallery"]');
+  if (!host) return;
+  host.replaceChildren();
+  (gallery || []).forEach((item) => {
+    const fig = document.createElement("figure");
+    fig.className = "gallery-item" + (item.wide ? " gallery-item-wide" : "");
+    const img = document.createElement("img");
+    img.src = item.src || "";
+    img.alt = item.alt || "";
+    img.width = item.wide ? 1000 : 600;
+    img.height = item.wide ? 664 : 600;
+    img.loading = "lazy";
+    img.decoding = "async";
+    fig.appendChild(img);
+    host.appendChild(fig);
+  });
+  const section = host.closest("section");
+  if (section) section.hidden = !(gallery && gallery.length);
+}
+
+function renderReviews(root, reviews) {
+  const track = root.querySelector('[data-ms-list="reviews"]');
+  const section = root.querySelector("#reviews");
+  const items = reviews?.items || [];
+  if (track) {
+    track.replaceChildren();
+    items.forEach((item) => {
+      const article = document.createElement("article");
+      article.className = "review-slide";
+      article.setAttribute("data-carousel-slide", "");
+      const quote = document.createElement("p");
+      quote.className = "review-quote";
+      quote.textContent = item.quote || item.text || "";
+      const footer = document.createElement("footer");
+      footer.className = "review-author";
+      const avatar = document.createElement("span");
+      avatar.className = "review-slide-avatar";
+      avatar.setAttribute("aria-hidden", "true");
+      avatar.textContent = String(item.author || "?").trim().charAt(0).toUpperCase() || "?";
+      const meta = document.createElement("span");
+      meta.className = "review-author-meta";
+      const name = document.createElement("span");
+      name.className = "review-author-name";
+      name.textContent = item.author || "Customer";
+      const stars = document.createElement("span");
+      stars.className = "stars";
+      stars.setAttribute("aria-hidden", "true");
+      stars.textContent = "★★★★★";
+      meta.append(name, stars);
+      footer.append(avatar, meta);
+      article.append(quote, footer);
+      track.appendChild(article);
+    });
+  }
+  if (section) section.hidden = items.length === 0 && !reviews?.mapsCtaLabel;
+}
+
+function renderFaq(root, faq) {
+  const host = root.querySelector('[data-ms-list="faq"]');
+  if (!host) return;
+  host.replaceChildren();
+  const items = faq || [];
+  const mid = Math.ceil(items.length / 2) || 1;
+  const cols = [items.slice(0, mid), items.slice(mid)];
+  cols.forEach((colItems, colIndex) => {
+    const col = document.createElement("div");
+    col.className = "faq-col";
+    colItems.forEach((item, i) => {
+      const idx = colIndex * mid + i + 1;
+      const wrap = document.createElement("div");
+      wrap.className = "faq-item";
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "faq-trigger";
+      btn.id = "faq-btn-" + idx;
+      btn.setAttribute("aria-expanded", "false");
+      btn.setAttribute("aria-controls", "faq-panel-" + idx);
+      btn.innerHTML = '<span class="faq-chevron" aria-hidden="true"></span>';
+      btn.append(document.createTextNode(item.question || ""));
+      const panel = document.createElement("div");
+      panel.className = "faq-answer";
+      panel.id = "faq-panel-" + idx;
+      panel.setAttribute("role", "region");
+      panel.setAttribute("aria-labelledby", "faq-btn-" + idx);
+      const inner = document.createElement("div");
+      inner.className = "faq-answer-inner";
+      const p = document.createElement("p");
+      p.textContent = item.answer || "";
+      inner.appendChild(p);
+      panel.appendChild(inner);
+      wrap.append(btn, panel);
+      col.appendChild(wrap);
+    });
+    host.appendChild(col);
+  });
+}
+
+export function bindSiteData(data = siteData) {
+  const root = document;
+  const brand = data.brand || {};
+  const contact = data.contact || {};
+  const hero = data.hero || {};
+  const seo = data.seo || {};
+  const reviews = data.reviews || {};
+  const ctaHref = hero.ctaHref || phoneHref(contact.phoneTel, contact.phone);
+  const embed = mapsEmbed(contact.address, contact.mapsUrl, contact.mapsEmbedUrl);
+
+  setField(root, "brand.name", brand.name || "");
+  setField(root, "brand.shortName", brand.shortName || brand.logoText || brand.name || "");
+  setField(root, "brand.legalName", brand.legalName || brand.name || "");
+  setField(root, "brand.logoText", brand.logoText || brand.shortName || brand.name || "");
+  setField(root, "brand.category", brand.category || "");
+  setField(root, "brand.description", brand.description || "");
+
+  setField(root, "contact.phone", contact.phone || "");
+  setField(root, "contact.email", contact.email || "");
+  setField(root, "contact.address", contact.address || "");
+  setField(root, "contact.mapsUrl", contact.mapsUrl || "");
+  setField(root, "contact.website", contact.website || "");
+
+  root.querySelectorAll('[data-ms-field="contact.phoneHref"]').forEach((el) => {
+    attr(el, "href", phoneHref(contact.phoneTel, contact.phone));
+  });
+  root.querySelectorAll('[data-ms-field="contact.emailHref"]').forEach((el) => {
+    attr(el, "href", contact.email ? "mailto:" + contact.email : "#");
+  });
+  root.querySelectorAll('[data-ms-field="contact.mapsHref"]').forEach((el) => {
+    attr(el, "href", contact.mapsUrl || "#visit");
+  });
+
+  setField(root, "hero.headline", hero.headline || "");
+  setField(root, "hero.ctaLabel", hero.ctaLabel || "Contact us");
+  root.querySelectorAll('[data-ms-field="hero.ctaHref"]').forEach((el) => attr(el, "href", ctaHref));
+  root.querySelectorAll("[data-ms-hero-image]").forEach((img) => {
+    attr(img, "src", hero.image || "");
+    if (hero.imageSrcset) attr(img, "srcset", hero.imageSrcset);
+    attr(img, "alt", hero.imageAlt || brand.name || "Business");
+  });
+
+  setField(root, "visit.info", data.visitInfo || "");
+  setField(root, "reviews.heading", reviews.heading || "Reviews");
+  setField(root, "reviews.lead", reviews.lead || "");
+  setField(root, "reviews.mapsCtaLabel", reviews.mapsCtaLabel || "Open on Google Maps");
+
+  const map = root.querySelector("#visit-map-frame");
+  if (map) {
+    attr(map, "src", embed);
+    attr(map, "title", (brand.name || "Business") + " on Google Maps");
+  }
+
+  if (seo.title) document.title = seo.title;
+  const desc = document.querySelector('meta[name="description"]');
+  if (desc && seo.description) attr(desc, "content", seo.description);
+  const originMeta = document.querySelector('meta[name="site-origin"]');
+  if (originMeta && seo.origin) attr(originMeta, "content", seo.origin);
+
+  if (data.theme?.primary) {
+    document.documentElement.style.setProperty("--color-primary", data.theme.primary);
+  }
+  if (data.theme?.hero) {
+    document.documentElement.style.setProperty("--color-hero", data.theme.hero);
+  }
+
+  renderHours(root, data.hours || []);
+  renderServices(root, data.services || []);
+  renderGallery(root, data.gallery || []);
+  renderReviews(root, reviews);
+  renderFaq(root, data.faq || []);
+}
+
+export default bindSiteData;

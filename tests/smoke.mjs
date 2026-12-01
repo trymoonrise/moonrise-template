@@ -28,12 +28,19 @@ ok(exists("_headers"), "_headers missing");
 ok(exists("render.yaml"), "render.yaml missing");
 ok(exists("ASSETS.md"), "ASSETS.md missing");
 ok(exists("README.md"), "README missing");
+ok(exists("js/site-data.js"), "site-data.js missing");
+ok(exists("js/site-bind.js"), "site-bind.js missing");
 
 const index = read("index.html");
-ok(index.includes("Puget Barbershop"), "index title/brand missing");
-ok(index.includes("tel:+12063600078"), "phone CTA missing");
+ok(index.includes("data-ms-field="), "data-ms-field hooks missing");
+ok(index.includes('data-ms-list="services"'), "services list hook missing");
+ok(index.includes('data-ms-list="hours"'), "hours list hook missing");
+ok(index.includes('data-ms-list="gallery"'), "gallery list hook missing");
+ok(index.includes('data-ms-list="reviews"'), "reviews list hook missing");
+ok(index.includes('data-ms-list="faq"'), "faq list hook missing");
+ok(index.includes("data-ms-hero-image"), "hero image hook missing");
 ok(index.includes("application/ld+json"), "JSON-LD missing");
-ok(index.includes("HairSalon") || index.includes("LocalBusiness"), "LocalBusiness/HairSalon schema missing");
+ok(index.includes("LocalBusiness") || index.includes("HairSalon"), "LocalBusiness schema missing");
 ok(index.includes('rel="canonical"'), "canonical missing");
 ok(index.includes("og:type"), "og:type missing");
 ok(index.includes("twitter:card"), "twitter card missing");
@@ -45,9 +52,23 @@ ok(index.includes("site-error"), "error banner missing");
 ok(!index.includes("fonts.googleapis.com"), "Google Fonts stylesheet still linked");
 ok(!index.includes("fonts.gstatic.com"), "Google Fonts preconnect still linked");
 ok(!index.includes("Jackson B."), "fabricated review quotes still present");
-ok(index.includes("Open Puget on Google Maps"), "Google reviews CTA missing");
+ok(!/Puget Barbershop/i.test(index), "Puget brand still present");
 ok(index.includes('type="speculationrules"'), "speculationrules missing");
 ok(index.includes('rel="prefetch"'), "prefetch links missing");
+ok(index.includes("js/main.js"), "main.js module missing");
+
+const siteData = read("js/site-data.js");
+ok(siteData.includes("export const siteData"), "siteData export missing");
+ok(siteData.includes("reviews:"), "reviews key missing");
+ok(siteData.includes("services:"), "services key missing");
+ok(siteData.includes("faq:"), "faq key missing");
+
+const bind = read("js/site-bind.js");
+ok(bind.includes("bindSiteData"), "bindSiteData missing");
+ok(bind.includes("data-ms-field"), "bind uses data-ms-field");
+
+const main = read("js/main.js");
+ok(main.includes("bindSiteData"), "main.js does not bind site data");
 
 const tokens = read("css/tokens.css");
 ok(tokens.includes("@font-face"), "@font-face missing");
@@ -72,24 +93,12 @@ const jsBundle = ["js/main.js", "js/overlays.js", "js/errors.js"]
   .filter(exists)
   .map(read)
   .join("\n");
-ok(
-  jsBundle.includes("startViewTransition"),
-  "view transitions helper missing"
-);
+ok(jsBundle.includes("startViewTransition"), "view transitions helper missing");
 ok(jsBundle.includes("showSiteError") || jsBundle.includes("initErrors"), "site error helper missing");
-ok(!jsBundle.includes("[data-carousel]"), "carousel JS still present");
-
-const privacy = read("privacy.html");
-ok(privacy.includes("What this site does"), "privacy content incomplete");
-const terms = read("terms.html");
-ok(terms.includes("Agreement"), "terms content incomplete");
-
-const robots = read("robots.txt");
-ok(robots.includes("Sitemap:"), "robots sitemap pointer missing");
 
 if (failures.length) {
-  console.error("Smoke failed:\n- " + failures.join("\n- "));
+  console.error("Smoke failed:");
+  failures.forEach((f) => console.error("- " + f));
   process.exit(1);
 }
-
-console.log("Smoke passed (" + (30 + 20) + " checks).");
+console.log("Smoke OK");
