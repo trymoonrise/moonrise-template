@@ -1,0 +1,112 @@
+/* Site error banner */
+/* Site error banner */
+.site-error {
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  background: #111;
+  color: #fff;
+  padding: 0.85rem var(--section-pad-x);
+}
+
+.site-error[hidden] {
+  display: none !important;
+}
+
+.site-error-inner {
+  width: min(100%, var(--max-width));
+  margin-inline: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem 1.25rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.site-error-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.site-error .btn-white {
+  color: var(--color-black);
+}
+
+/* Legal + 404 pages */
+.legal-page {
+  min-height: 100svh;
+  min-height: 100dvh;
+  padding:
+    clamp(2rem, 5vw, 3rem)
+    var(--section-pad-x)
+    calc(3rem + env(safe-area-inset-bottom, 0px));
+  background:
+    linear-gradient(180deg, #f7f8fa 0%, #ffffff 40%);
+}
+
+.legal-shell {
+  width: min(100%, 42rem);
+  margin-inline: auto;
+}
+
+.legal-kicker {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  margin-bottom: 0.5rem;
+}
+
+.legal-shell h1 {
+  font-size: clamp(2rem, 4vw, 2.6rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  margin-bottom: 0.75rem;
+}
+
+.legal-updated {
+  color: var(--color-text-muted);
+  margin-bottom: 2rem;
+}
+
+.legal-shell h2 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin: 1.75rem 0 0.5rem;
+}
+
+.legal-shell p,
+.legal-shell li {
+  color: var(--color-text-muted);
+  margin-bottom: 0.65rem;
+}
+
+.legal-shell ul {
+  list-style: disc;
+  padding-left: 1.2rem;
+  margin: 0 0 1rem;
+}
+
+.legal-shell a:not(.btn):not(.logo) {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  color: var(--color-text);
+}
+
+.legal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2.5rem;
+}
+
+.legal-call {
+  background: var(--color-gray-well);
+  color: var(--color-text);
+  box-shadow: none;
+}
+
+::view-transition-old(service-drawer),
+::view-transition-new(service-drawer) {
+  animation-duration: 0.28s;
+}

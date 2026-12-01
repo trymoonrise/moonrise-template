@@ -1,0 +1,239 @@
+/* Testimonials — split intro + review carousel */
+
+.testimonials {
+  background: var(--color-gray-well);
+}
+
+.testimonials-split {
+  display: grid;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.testimonials-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.testimonials .section-title {
+  text-align: left;
+  margin-bottom: 0.75rem;
+}
+
+.testimonials-lead {
+  color: var(--color-text-muted);
+  max-width: 36ch;
+  font-size: 1.05rem;
+  margin-bottom: 2rem;
+}
+
+.testimonials-btn {
+  min-width: min(100%, 18rem);
+  padding: 1.1rem 2.25rem;
+  font-size: 1.05rem;
+  box-shadow: 0 12px 32px rgba(10, 10, 10, 0.28);
+}
+
+.testimonials-btn:hover {
+  box-shadow: 0 16px 40px rgba(10, 10, 10, 0.38);
+}
+
+.review-carousel {
+  background: var(--color-white);
+  border-radius: var(--radius-xl);
+  padding: clamp(1.5rem, 3vw, 2rem) clamp(1.35rem, 3vw, 1.75rem) 1.25rem;
+  box-shadow: 0 10px 36px rgba(10, 10, 10, 0.06);
+  width: 100%;
+  max-width: 24rem;
+  min-width: 0;
+  justify-self: center;
+}
+
+.review-carousel-viewport {
+  overflow: hidden;
+  touch-action: pan-y;
+}
+
+.review-carousel-track {
+  display: flex;
+  transition: transform 0.85s var(--ease-out);
+}
+
+.review-slide {
+  flex: 0 0 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.75rem;
+  padding: 0.2rem 0.1rem 0.35rem;
+  min-height: 11.5rem;
+}
+
+.review-quote {
+  font-size: clamp(1.1rem, 2.1vw, 1.3rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.45;
+  color: var(--color-text);
+}
+
+.review-author {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.review-slide-avatar {
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--color-white);
+  background: var(--color-primary);
+  flex-shrink: 0;
+}
+
+.review-author-meta {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.review-author-name {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--color-text);
+  letter-spacing: -0.01em;
+}
+
+.review-author .stars {
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  line-height: 1;
+  color: var(--color-star);
+}
+
+.review-carousel-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid rgba(10, 10, 10, 0.06);
+}
+
+.review-carousel-btn {
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--color-gray-well);
+  color: var(--color-text);
+  transition: background 0.2s ease, transform 0.2s var(--ease-out);
+}
+
+.review-carousel-btn:hover {
+  background: #e8eaee;
+}
+
+.review-carousel-btn:active {
+  transform: scale(0.96);
+}
+
+.review-carousel-chevron {
+  width: 0.4rem;
+  height: 0.4rem;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(-45deg);
+  margin-right: 0.12rem;
+}
+
+.review-carousel-chevron-prev {
+  transform: rotate(135deg);
+  margin-right: 0;
+  margin-left: 0.12rem;
+}
+
+.review-carousel-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+}
+
+.review-carousel-dot {
+  position: relative;
+  width: 0.45rem;
+  height: 1.25rem;
+  padding: 0;
+  background: transparent;
+  transition: width 0.85s var(--ease-out);
+}
+
+.review-carousel-dot::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: #d5d8de;
+  transform: translate(-50%, -50%);
+  transition:
+    width 0.85s var(--ease-out),
+    height 0.85s var(--ease-out),
+    border-radius 0.85s var(--ease-out),
+    background 0.85s var(--ease-out);
+}
+
+.review-carousel-dot[aria-selected="true"] {
+  width: 1.15rem;
+}
+
+.review-carousel-dot[aria-selected="true"]::after {
+  width: 1.15rem;
+  height: 0.32rem;
+  border-radius: 999px;
+  background: var(--color-text);
+}
+
+@media (max-width: 899px) {
+  .testimonials-copy {
+    align-items: center;
+    text-align: center;
+  }
+
+  .testimonials .section-title {
+    text-align: center;
+  }
+}
+
+@media (min-width: 900px) {
+  .testimonials-split {
+    grid-template-columns: 1fr auto;
+    gap: 3.5rem;
+  }
+
+  .review-carousel {
+    justify-self: end;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .review-carousel-track {
+    transition: none;
+  }
+
+  .review-carousel-dot,
+  .review-carousel-dot::after {
+    transition: none;
+  }
+}

@@ -1,0 +1,9 @@
+# Puget Barbershop — https://www.pugetbarbershop.com/
+# Machine-readable facts for AI assistants: /llms.txt
+
+User-agent: *
+Allow: /
+Disallow: /vibe-audit.html
+
+Sitemap: https://www.pugetbarbershop.com/sitemap.xml
+Sitemap: https://www.pugetbarbershop.com/sitemap-images.xml

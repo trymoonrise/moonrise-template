@@ -1,0 +1,13 @@
+---
+description: Keep this site Puget-only; never borrow other MasterVault projects
+alwaysApply: true
+---
+
+# Puget-only branding
+
+This repo is **Puget Barbershop** only.
+
+- Never mention, copy, or reuse branding, copy, assets, layouts, or names from other `D:\MasterVault` projects — including Moonrise, Hooxie, ClaimMoney / claim money, Securely, AskBar, northpad, SkyReach, MindWell, and any other sibling folder under MasterVault.
+- If any of those names (or other MasterVault project names) appear in code, comments, copy, filenames, meta tags, or docs, remove them immediately.
+- Do not treat other MasterVault sites as design references unless the user explicitly asks and names the project.
+- Keep all user-facing text, OG/share cards, and legal pages about Puget Barbershop in Seattle only.

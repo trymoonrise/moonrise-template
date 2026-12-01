@@ -1,0 +1,30 @@
+services:
+  - type: web
+    name: puget-barbershop
+    runtime: static
+    plan: free
+    buildCommand: ""
+    staticPublishPath: .
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: /*
+        name: X-Frame-Options
+        value: DENY
+      - path: /*
+        name: Permissions-Policy
+        value: camera=(), microphone=(), geolocation=()
+      - path: /*
+        name: Content-Security-Policy
+        value: >-
+          default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline';
+          img-src 'self' data: https:; font-src 'self';
+          frame-src https://maps.google.com https://www.google.com;
+          connect-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+    # Place 404.html at the publish root; Render serves it for missing paths.
+    # Static Sites are HTTPS-only and publish only this folder (keep .git / .env out).
+

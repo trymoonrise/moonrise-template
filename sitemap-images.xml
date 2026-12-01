@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://www.pugetbarbershop.com/</loc>
+    <image:image>
+      <image:loc>https://www.pugetbarbershop.com/assets/og.jpg</image:loc>
+      <image:title>Puget Barbershop share image</image:title>
+      <image:caption>Puget — Seattle cuts near Pike Place</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.pugetbarbershop.com/assets/hero-barber-1600.jpg</image:loc>
+      <image:title>Puget hero</image:title>
+      <image:caption>Barber cutting hair in a classic shop chair</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.pugetbarbershop.com/assets/gallery-hero.jpg</image:loc>
+      <image:title>Gallery wide</image:title>
+      <image:caption>Barber cutting hair in the Puget chair</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.pugetbarbershop.com/assets/services/haircut.jpg</image:loc>
+      <image:title>Haircut</image:title>
+      <image:caption>Close detail of a haircut</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.pugetbarbershop.com/assets/services/fade.jpg</image:loc>
+      <image:title>Fade</image:title>
+      <image:caption>Fade cut in progress</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.pugetbarbershop.com/assets/services/beard.jpg</image:loc>
+      <image:title>Beard trim</image:title>
+      <image:caption>Barber tools laid out for a beard trim</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.pugetbarbershop.com/assets/services/styling.jpg</image:loc>
+      <image:title>Styling</image:title>
+      <image:caption>Styling finish with clippers</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.pugetbarbershop.com/assets/services/shave.jpg</image:loc>
+      <image:title>Hot towel shave</image:title>
+      <image:caption>Hot towel shave service</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.pugetbarbershop.com/assets/services/kids.jpg</image:loc>
+      <image:title>Kids cut</image:title>
+      <image:caption>Kids cut service</image:caption>
+    </image:image>
+  </url>
+</urlset>

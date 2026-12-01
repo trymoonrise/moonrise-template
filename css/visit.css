@@ -1,0 +1,256 @@
+/* Location, hours, map */
+/* Visit / location */
+.visit {
+  background: var(--color-gray-well);
+}
+
+.visit-layout {
+  display: grid;
+  gap: 2rem;
+}
+
+.visit-main {
+  display: grid;
+  gap: 1.75rem;
+  align-items: stretch;
+}
+
+.visit-side {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  align-items: stretch;
+}
+
+.visit-nap {
+  margin: 0;
+  font-style: normal;
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.98rem;
+  line-height: 1.45;
+}
+
+.visit-nap p {
+  margin: 0;
+}
+
+.visit-nap p:first-child {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.visit-nap a {
+  color: var(--color-text);
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+
+.visit-nap a:hover {
+  color: var(--color-text-muted);
+}
+
+.visit-map {
+  height: 18rem;
+  border-radius: 1.25rem;
+  overflow: hidden;
+  background: #e8eaee;
+  box-shadow: var(--shadow-soft);
+  align-self: start;
+}
+
+.visit-map iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+.visit-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+  text-align: center;
+}
+
+.visit-copy h2 {
+  margin: 0;
+  font-size: clamp(1.85rem, 3.5vw, 2.4rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+}
+
+.visit-drops {
+  width: 100%;
+  display: grid;
+  gap: 0;
+  border-top: 1px solid var(--color-border);
+  text-align: left;
+}
+
+.visit-drop {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.visit-drop-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.95rem 0;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-align: left;
+  color: inherit;
+}
+
+.visit-drop-trigger::after {
+  content: "";
+  width: 0.55rem;
+  height: 0.55rem;
+  border-right: 1.75px solid currentColor;
+  border-bottom: 1.75px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 0.35s var(--ease-out);
+  flex: none;
+}
+
+.visit-drop.is-open .visit-drop-trigger::after {
+  transform: translateY(2px) rotate(-135deg);
+}
+
+.visit-drop-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.38s var(--ease-out);
+}
+
+.visit-drop.is-open .visit-drop-body {
+  grid-template-rows: 1fr;
+}
+
+.visit-drop-inner {
+  overflow: hidden;
+  min-height: 0;
+  padding-bottom: 0;
+  opacity: 0;
+  transition:
+    opacity 0.28s ease,
+    padding-bottom 0.38s var(--ease-out);
+}
+
+.visit-drop.is-open .visit-drop-inner {
+  padding-bottom: 1.1rem;
+  opacity: 1;
+}
+
+.visit-contact-links a {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-top: 0.7rem;
+  text-decoration: none;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.visit-contact-links a:first-child {
+  margin-top: 0;
+}
+
+.visit-contact-links a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+
+.visit-icon {
+  width: 1.05rem;
+  height: 1.05rem;
+  flex: none;
+  color: var(--color-text);
+}
+
+.visit-drop-inner p {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  max-width: 34ch;
+}
+
+.visit-hours {
+  width: 100%;
+  display: grid;
+  gap: 0.55rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+
+.visit-hours li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.95rem;
+}
+
+.visit-hours li span:first-child {
+  color: var(--color-text-muted);
+}
+
+.visit-hours li span:last-child {
+  font-weight: 700;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.visit-cta {
+  align-self: center;
+  margin-top: 0.15rem;
+  padding: 0.85rem 1.45rem;
+  font-size: 0.95rem;
+  min-height: 2.85rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .visit-drop-trigger::after,
+  .visit-drop-body,
+  .visit-drop-inner {
+    transition: none;
+  }
+}
+
+@media (min-width: 800px) {
+  .visit-main {
+    grid-template-columns: minmax(14rem, 0.85fr) 1.15fr;
+    gap: 2.25rem;
+    align-items: start;
+  }
+
+  .visit-map {
+    height: 22rem;
+    width: 100%;
+  }
+
+  .visit-cta {
+    align-self: start;
+  }
+}
+
+.map-fallback {
+  margin-top: 0.75rem;
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+}
+
+.map-fallback a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+

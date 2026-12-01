@@ -1,0 +1,18 @@
+/* =============================================================================
+   CSS map (styles are split for easier navigation)
+   -----------------------------------------------------------------------------
+   tokens.css   Design tokens (colors, fonts, radii, spacing)
+   base.css     Reset, containers, buttons
+   header.css   Header + full-screen menu
+   hero.css     Sticky hero + sheet-rise
+   drawer.css   Service detail drawer
+   browse.css   Services browse panel
+   gallery.css  Gallery grid
+   reviews.css  Reviews / testimonial carousel
+   visit.css    Location, hours, map
+   faq.css      FAQ accordion
+   footer.css   Footer
+   site.css     Error banner, legal/404 pages, view transitions
+   ============================================================================= */
+
+/* Loaded individually from HTML — this file stays as the index/map only. */
