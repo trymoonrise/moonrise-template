@@ -1,6 +1,6 @@
 /**
  * Apply js/site-data.js into marked DOM hooks (data-ms-field / data-ms-list).
- * Safe to run on a filled page: empty lists hide their sections.
+ * Safe to run on a filled page: empty lists hide their sections when appropriate.
  */
 
 import { siteData } from "./site-data.js";
@@ -25,6 +25,14 @@ function mapsEmbed(address, mapsUrl, existing) {
   if (existing) return existing;
   const q = String(address || mapsUrl || "").trim();
   if (!q) return "";
+  // Prefer street address; never encode a full Maps URL as q when address exists.
+  if (/^https?:\/\//i.test(q) && String(address || "").trim()) {
+    return (
+      "https://maps.google.com/maps?q=" +
+      encodeURIComponent(String(address).trim()) +
+      "&z=16&output=embed"
+    );
+  }
   return "https://maps.google.com/maps?q=" + encodeURIComponent(q) + "&z=16&output=embed";
 }
 
@@ -40,6 +48,13 @@ function setField(root, key, value) {
   });
 }
 
+function starString(rating) {
+  const n = Number(rating);
+  if (!Number.isFinite(n) || n <= 0) return "";
+  const filled = Math.max(1, Math.min(5, Math.round(n)));
+  return "★".repeat(filled) + "☆".repeat(5 - filled);
+}
+
 function renderHours(root, hours) {
   const host = root.querySelector('[data-ms-list="hours"]');
   if (!host) return;
@@ -48,8 +63,9 @@ function renderHours(root, hours) {
     const li = document.createElement("li");
     const day = document.createElement("span");
     const time = document.createElement("span");
-    day.textContent = row.days || row.label || "";
-    time.textContent = row.hours || row.value || "";
+    // Accept enricher shape { day, time } and template shape { days, hours }.
+    day.textContent = row.days || row.day || row.label || "";
+    time.textContent = row.hours || row.time || row.value || "";
     li.append(day, time);
     host.appendChild(li);
   });
@@ -60,6 +76,7 @@ function renderHours(root, hours) {
 function renderServices(root, services) {
   const grid = root.querySelector('[data-ms-list="services"]');
   const catalog = root.querySelector('[data-ms-list="service-catalog"]');
+  const footer = root.querySelector('[data-ms-list="footer-services"]');
   if (grid) {
     grid.replaceChildren();
     (services || []).forEach((svc) => {
@@ -96,6 +113,17 @@ function renderServices(root, services) {
       catalog.appendChild(article);
     });
   }
+  if (footer) {
+    footer.replaceChildren();
+    (services || []).forEach((svc) => {
+      const li = document.createElement("li");
+      const a = document.createElement("a");
+      a.href = "#services";
+      a.textContent = svc.label || svc.title || "Service";
+      li.appendChild(a);
+      footer.appendChild(li);
+    });
+  }
 }
 
 function renderGallery(root, gallery) {
@@ -122,7 +150,9 @@ function renderGallery(root, gallery) {
 function renderReviews(root, reviews) {
   const track = root.querySelector('[data-ms-list="reviews"]');
   const section = root.querySelector("#reviews");
+  const carousel = section ? section.querySelector(".review-carousel") : null;
   const items = reviews?.items || [];
+  const mapsUrl = reviews?.mapsUrl || "";
   if (track) {
     track.replaceChildren();
     items.forEach((item) => {
@@ -146,14 +176,26 @@ function renderReviews(root, reviews) {
       const stars = document.createElement("span");
       stars.className = "stars";
       stars.setAttribute("aria-hidden", "true");
-      stars.textContent = "★★★★★";
+      const ratingStars = starString(item.rating);
+      stars.textContent = ratingStars || "";
+      if (!ratingStars) stars.hidden = true;
       meta.append(name, stars);
       footer.append(avatar, meta);
       article.append(quote, footer);
       track.appendChild(article);
     });
   }
-  if (section) section.hidden = items.length === 0 && !reviews?.mapsCtaLabel;
+  if (carousel) carousel.hidden = items.length === 0;
+  // Keep heading + Maps CTA when mapsUrl / CTA label exists, even with empty items.
+  if (section) {
+    const keep =
+      items.length > 0 ||
+      Boolean(mapsUrl) ||
+      Boolean(reviews?.mapsCtaLabel) ||
+      Boolean(reviews?.lead) ||
+      Boolean(reviews?.heading);
+    section.hidden = !keep;
+  }
 }
 
 function renderFaq(root, faq) {
@@ -240,13 +282,21 @@ export function bindSiteData(data = siteData) {
   });
 
   setField(root, "visit.info", data.visitInfo || "");
+  setField(root, "footer.tagline", data.footerTagline || "");
+  setField(root, "services.heading", data.servicesHeading || "Our services");
+  setField(root, "services.subtitle", data.servicesSubtitle || "");
+  setField(root, "services.label", data.servicesLabel || "Common requests");
   setField(root, "reviews.heading", reviews.heading || "Reviews");
   setField(root, "reviews.lead", reviews.lead || "");
   setField(root, "reviews.mapsCtaLabel", reviews.mapsCtaLabel || "Open on Google Maps");
 
   const map = root.querySelector("#visit-map-frame");
   if (map) {
-    attr(map, "src", embed);
+    if (embed) {
+      attr(map, "src", embed);
+    } else {
+      attr(map, "src", "about:blank");
+    }
     attr(map, "title", (brand.name || "Business") + " on Google Maps");
   }
 
@@ -266,7 +316,7 @@ export function bindSiteData(data = siteData) {
   renderHours(root, data.hours || []);
   renderServices(root, data.services || []);
   renderGallery(root, data.gallery || []);
-  renderReviews(root, reviews);
+  renderReviews(root, { ...reviews, mapsUrl: reviews.mapsUrl || contact.mapsUrl || "" });
   renderFaq(root, data.faq || []);
 }
 
