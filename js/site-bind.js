@@ -235,6 +235,7 @@ export function bindSiteData(data = siteData) {
   root.querySelectorAll("[data-ms-hero-image]").forEach((img) => {
     attr(img, "src", hero.image || "");
     if (hero.imageSrcset) attr(img, "srcset", hero.imageSrcset);
+    else img.removeAttribute("srcset");
     attr(img, "alt", hero.imageAlt || brand.name || "Business");
   });
 
