@@ -40,25 +40,65 @@ export function unlockScroll() {
   if (header) header.style.paddingRight = "";
 }
 
+/** Clear inert on a node and any nested inert markers we added. */
+function clearInertTree(root) {
+  if (!root) return;
+  root.removeAttribute("inert");
+  root.querySelectorAll("[inert]").forEach((el) => el.removeAttribute("inert"));
+}
+
+/**
+ * Keep the site header (and full-screen menu) interactive when it lives inside
+ * <main>. Mark sibling branches inert instead of inerting the whole main.
+ */
+function inertOutsideKeep(root, keep) {
+  if (!root) return;
+  if (!keep || !root.contains(keep)) {
+    root.setAttribute("inert", "");
+    return;
+  }
+  root.removeAttribute("inert");
+  let node = keep;
+  while (node && node !== root) {
+    const parent = node.parentElement;
+    if (!parent) break;
+    Array.from(parent.children).forEach((child) => {
+      if (child === node || child.contains(keep)) {
+        child.removeAttribute("inert");
+      } else {
+        child.setAttribute("inert", "");
+      }
+    });
+    node = parent;
+  }
+}
+
 export function syncInert() {
   const menuOpen = isMenuOpen();
   const drawerActive = isDrawerVisible();
 
   if (menuOpen) {
-    mainEl?.setAttribute("inert", "");
     footerEl?.setAttribute("inert", "");
     header?.removeAttribute("inert");
+    // Header + #mobile-nav live inside <main> on brochure sites. Inerting main
+    // would disable the open menu and close control.
+    if (header && mainEl?.contains(header)) {
+      inertOutsideKeep(mainEl, header);
+    } else {
+      mainEl?.setAttribute("inert", "");
+    }
     return;
   }
 
   if (drawerActive) {
+    clearInertTree(mainEl);
     mainEl?.setAttribute("inert", "");
     footerEl?.setAttribute("inert", "");
     header?.setAttribute("inert", "");
     return;
   }
 
-  mainEl?.removeAttribute("inert");
+  clearInertTree(mainEl);
   footerEl?.removeAttribute("inert");
   header?.removeAttribute("inert");
 }
