@@ -73,22 +73,63 @@ function renderHours(root, hours) {
   if (wrap) wrap.hidden = !(hours && hours.length);
 }
 
+function servicePreviewHtml(index) {
+  const kind = (index % 3) + 1;
+  if (kind === 1) {
+    return (
+      '<span class="browse-preview" aria-hidden="true">' +
+      '<span class="browse-preview-stage browse-preview--1">' +
+      '<span class="browse-preview-search">Nearby</span>' +
+      '<span class="browse-preview-pin"></span>' +
+      '<span class="browse-preview-pin"></span>' +
+      '<span class="browse-preview-pin"></span>' +
+      '<span class="browse-preview-cta">Get a visit</span>' +
+      "</span></span>"
+    );
+  }
+  if (kind === 2) {
+    return (
+      '<span class="browse-preview" aria-hidden="true">' +
+      '<span class="browse-preview-stage browse-preview--2">' +
+      '<span class="browse-preview-slide"></span>' +
+      "</span></span>"
+    );
+  }
+  return (
+    '<span class="browse-preview" aria-hidden="true">' +
+    '<span class="browse-preview-stage browse-preview--3">' +
+    '<span class="browse-preview-metric">4.9</span>' +
+    '<span class="browse-preview-stars" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span>' +
+    '<span class="browse-preview-bar"><i></i></span>' +
+    '<span class="browse-preview-caption">Trusted locally</span>' +
+    "</span></span>"
+  );
+}
+
 function renderServices(root, services) {
   const grid = root.querySelector('[data-ms-list="services"]');
   const catalog = root.querySelector('[data-ms-list="service-catalog"]');
   const footer = root.querySelector('[data-ms-list="footer-services"]');
   if (grid) {
     grid.replaceChildren();
-    (services || []).forEach((svc) => {
+    (services || []).forEach((svc, index) => {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "browse-item";
       btn.setAttribute("data-service", svc.id);
       btn.setAttribute("aria-haspopup", "dialog");
+      const title = svc.label || svc.title || "Service";
+      const blurb = svc.copy || "";
+      const num = String(index + 1).padStart(2, "0");
       btn.innerHTML =
-        '<span class="browse-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/></svg></span>' +
-        "<span></span><span class=\"browse-arrow\" aria-hidden=\"true\"></span>";
-      btn.querySelector("span:nth-child(2)").textContent = svc.label || svc.title || "Service";
+        servicePreviewHtml(index) +
+        '<span class="browse-copy">' +
+        `<span class="browse-index">${num}</span>` +
+        '<span class="browse-title"></span>' +
+        '<span class="browse-blurb"></span>' +
+        "</span>";
+      btn.querySelector(".browse-title").textContent = title;
+      btn.querySelector(".browse-blurb").textContent = blurb;
       grid.appendChild(btn);
     });
   }
@@ -202,39 +243,36 @@ function renderFaq(root, faq) {
   const host = root.querySelector('[data-ms-list="faq"]');
   if (!host) return;
   host.replaceChildren();
-  const items = faq || [];
-  const mid = Math.ceil(items.length / 2) || 1;
-  const cols = [items.slice(0, mid), items.slice(mid)];
-  cols.forEach((colItems, colIndex) => {
-    const col = document.createElement("div");
-    col.className = "faq-col";
-    colItems.forEach((item, i) => {
-      const idx = colIndex * mid + i + 1;
-      const wrap = document.createElement("div");
-      wrap.className = "faq-item";
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "faq-trigger";
-      btn.id = "faq-btn-" + idx;
-      btn.setAttribute("aria-expanded", "false");
-      btn.setAttribute("aria-controls", "faq-panel-" + idx);
-      btn.innerHTML = '<span class="faq-chevron" aria-hidden="true"></span>';
-      btn.append(document.createTextNode(item.question || ""));
-      const panel = document.createElement("div");
-      panel.className = "faq-answer";
-      panel.id = "faq-panel-" + idx;
-      panel.setAttribute("role", "region");
-      panel.setAttribute("aria-labelledby", "faq-btn-" + idx);
-      const inner = document.createElement("div");
-      inner.className = "faq-answer-inner";
-      const p = document.createElement("p");
-      p.textContent = item.answer || "";
-      inner.appendChild(p);
-      panel.appendChild(inner);
-      wrap.append(btn, panel);
-      col.appendChild(wrap);
-    });
-    host.appendChild(col);
+  (faq || []).forEach((item, i) => {
+    const idx = i + 1;
+    const wrap = document.createElement("div");
+    wrap.className = "faq-item";
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "faq-trigger";
+    btn.id = "faq-btn-" + idx;
+    btn.setAttribute("aria-expanded", "false");
+    btn.setAttribute("aria-controls", "faq-panel-" + idx);
+    const q = document.createElement("span");
+    q.className = "faq-q";
+    q.textContent = item.question || "";
+    const chevron = document.createElement("span");
+    chevron.className = "faq-chevron";
+    chevron.setAttribute("aria-hidden", "true");
+    btn.append(q, chevron);
+    const panel = document.createElement("div");
+    panel.className = "faq-answer";
+    panel.id = "faq-panel-" + idx;
+    panel.setAttribute("role", "region");
+    panel.setAttribute("aria-labelledby", "faq-btn-" + idx);
+    const inner = document.createElement("div");
+    inner.className = "faq-answer-inner";
+    const p = document.createElement("p");
+    p.textContent = item.answer || "";
+    inner.appendChild(p);
+    panel.appendChild(inner);
+    wrap.append(btn, panel);
+    host.appendChild(wrap);
   });
 }
 

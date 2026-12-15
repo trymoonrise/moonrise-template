@@ -31,6 +31,13 @@
     type="font/woff2"
     crossorigin
   />
+  <link
+    rel="preload"
+    as="font"
+    href="assets/fonts/fraunces-latin-600-normal.woff2"
+    type="font/woff2"
+    crossorigin
+  />
 
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Your Business" />
@@ -227,39 +234,59 @@
     </section>
 
     <section class="section browse sheet-rise" id="services" aria-labelledby="services-heading">
-      <div class="container">
-        <div class="panel">
-                    <h2 id="services-heading" data-ms-field="services.heading">Our services</h2>
-          <p class="panel-sub" data-ms-field="services.subtitle">Pick what you need, or just call — we are ready to help.</p>
-          <p class="panel-label" data-ms-field="services.label">Common requests</p>
-          <div class="browse-grid" data-ms-list="services">
-            <button type="button" class="browse-item" data-service="service-1" aria-haspopup="dialog">
-              <span class="browse-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/></svg>
+      <div class="container browse-inner">
+        <p class="browse-badge" data-ms-field="services.label">Common requests</p>
+        <h2 id="services-heading" data-ms-field="services.heading">Our services</h2>
+        <p class="browse-sub" data-ms-field="services.subtitle">Pick what you need, or just call — we are ready to help.</p>
+        <div class="browse-grid" data-ms-list="services">
+          <button type="button" class="browse-item" data-service="service-1" aria-haspopup="dialog">
+            <span class="browse-preview" aria-hidden="true">
+              <span class="browse-preview-stage browse-preview--1">
+                <span class="browse-preview-search">Nearby</span>
+                <span class="browse-preview-pin"></span>
+                <span class="browse-preview-pin"></span>
+                <span class="browse-preview-pin"></span>
+                <span class="browse-preview-cta">Get a visit</span>
               </span>
-              <span>Primary service</span>
-              <span class="browse-arrow" aria-hidden="true"></span>
-            </button>
-            <button type="button" class="browse-item" data-service="service-2" aria-haspopup="dialog">
-              <span class="browse-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/></svg>
+            </span>
+            <span class="browse-copy">
+              <span class="browse-index">01</span>
+              <span class="browse-title">Primary service</span>
+              <span class="browse-blurb">Tell customers what you do best.</span>
+            </span>
+          </button>
+          <button type="button" class="browse-item" data-service="service-2" aria-haspopup="dialog">
+            <span class="browse-preview" aria-hidden="true">
+              <span class="browse-preview-stage browse-preview--2">
+                <span class="browse-preview-slide"></span>
               </span>
-              <span>Second service</span>
-              <span class="browse-arrow" aria-hidden="true"></span>
-            </button>
-            <button type="button" class="browse-item" data-service="service-3" aria-haspopup="dialog">
-              <span class="browse-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/></svg>
+            </span>
+            <span class="browse-copy">
+              <span class="browse-index">02</span>
+              <span class="browse-title">Second service</span>
+              <span class="browse-blurb">Add another service customers ask about.</span>
+            </span>
+          </button>
+          <button type="button" class="browse-item" data-service="service-3" aria-haspopup="dialog">
+            <span class="browse-preview" aria-hidden="true">
+              <span class="browse-preview-stage browse-preview--3">
+                <span class="browse-preview-metric">4.9</span>
+                <span class="browse-preview-stars" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span>
+                <span class="browse-preview-bar"><i></i></span>
+                <span class="browse-preview-caption">Trusted locally</span>
               </span>
-              <span>Third service</span>
-              <span class="browse-arrow" aria-hidden="true"></span>
-            </button>
-          </div>
+            </span>
+            <span class="browse-copy">
+              <span class="browse-index">03</span>
+              <span class="browse-title">Third service</span>
+              <span class="browse-blurb">A third way you help people in your area.</span>
+            </span>
+          </button>
         </div>
         <div class="section-cta">
-          <a class="btn btn-primary btn-lg" href="tel:">Contact us</a>
+          <a class="btn btn-white btn-lg" href="tel:">Contact us</a>
         </div>
-                <div id="service-catalog" class="visually-hidden" data-ms-list="service-catalog">
+        <div id="service-catalog" class="visually-hidden" data-ms-list="service-catalog">
           <h3>Service details</h3>
           <article>
             <h4>Primary service</h4>
@@ -419,56 +446,50 @@
     </section>
 
     <section class="section faq" id="faq" aria-labelledby="faq-heading">
-      <div class="container">
-        <div class="panel faq-panel">
-          <h2 id="faq-heading">Frequently asked questions</h2>
-                    <div class="faq-grid" data-ms-list="faq">
-            <div class="faq-col">
-              <div class="faq-item">
-                <button type="button" class="faq-trigger" aria-expanded="false" id="faq-btn-1" aria-controls="faq-panel-1">
-                  <span class="faq-chevron" aria-hidden="true"></span>
-                  How do I get in touch?
-                </button>
-                <div class="faq-answer" id="faq-panel-1" role="region" aria-labelledby="faq-btn-1">
-                  <div class="faq-answer-inner">
-                    <p>Use the phone number or visit details on this page.</p>
-                  </div>
-                </div>
-              </div>
-              <div class="faq-item">
-                <button type="button" class="faq-trigger" aria-expanded="false" id="faq-btn-2" aria-controls="faq-panel-2">
-                  <span class="faq-chevron" aria-hidden="true"></span>
-                  Where are you located?
-                </button>
-                <div class="faq-answer" id="faq-panel-2" role="region" aria-labelledby="faq-btn-2">
-                  <div class="faq-answer-inner">
-                    <p>See the address and map in the Visit section.</p>
-                  </div>
-                </div>
+      <div class="container faq-shell">
+        <h2 id="faq-heading">FAQ</h2>
+        <div class="faq-list" data-ms-list="faq">
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" id="faq-btn-1" aria-controls="faq-panel-1">
+              <span class="faq-q">How do I get in touch?</span>
+              <span class="faq-chevron" aria-hidden="true"></span>
+            </button>
+            <div class="faq-answer" id="faq-panel-1" role="region" aria-labelledby="faq-btn-1">
+              <div class="faq-answer-inner">
+                <p>Use the phone number or visit details on this page.</p>
               </div>
             </div>
-            <div class="faq-col">
-              <div class="faq-item">
-                <button type="button" class="faq-trigger" aria-expanded="false" id="faq-btn-3" aria-controls="faq-panel-3">
-                  <span class="faq-chevron" aria-hidden="true"></span>
-                  What are your hours?
-                </button>
-                <div class="faq-answer" id="faq-panel-3" role="region" aria-labelledby="faq-btn-3">
-                  <div class="faq-answer-inner">
-                    <p>Hours are listed under Location &amp; hours when available.</p>
-                  </div>
-                </div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" id="faq-btn-2" aria-controls="faq-panel-2">
+              <span class="faq-q">Where are you located?</span>
+              <span class="faq-chevron" aria-hidden="true"></span>
+            </button>
+            <div class="faq-answer" id="faq-panel-2" role="region" aria-labelledby="faq-btn-2">
+              <div class="faq-answer-inner">
+                <p>See the address and map in the Visit section.</p>
               </div>
-              <div class="faq-item">
-                <button type="button" class="faq-trigger" aria-expanded="false" id="faq-btn-4" aria-controls="faq-panel-4">
-                  <span class="faq-chevron" aria-hidden="true"></span>
-                  Do you take walk-ins?
-                </button>
-                <div class="faq-answer" id="faq-panel-4" role="region" aria-labelledby="faq-btn-4">
-                  <div class="faq-answer-inner">
-                    <p>Call ahead when you can. Walk-ins depend on the day.</p>
-                  </div>
-                </div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" id="faq-btn-3" aria-controls="faq-panel-3">
+              <span class="faq-q">What are your hours?</span>
+              <span class="faq-chevron" aria-hidden="true"></span>
+            </button>
+            <div class="faq-answer" id="faq-panel-3" role="region" aria-labelledby="faq-btn-3">
+              <div class="faq-answer-inner">
+                <p>Hours are listed under Location &amp; hours when available.</p>
+              </div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" id="faq-btn-4" aria-controls="faq-panel-4">
+              <span class="faq-q">Do you take walk-ins?</span>
+              <span class="faq-chevron" aria-hidden="true"></span>
+            </button>
+            <div class="faq-answer" id="faq-panel-4" role="region" aria-labelledby="faq-btn-4">
+              <div class="faq-answer-inner">
+                <p>Call ahead when you can. Walk-ins depend on the day.</p>
               </div>
             </div>
           </div>
