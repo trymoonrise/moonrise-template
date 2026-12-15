@@ -5,6 +5,7 @@
 Thumbs.db
 *.log
 node_modules/
+.vercel/
 reference/
 scripts/
 screenshots/
