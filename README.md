@@ -29,9 +29,13 @@ Keep hook names stable. Moonrise worker fill depends on them.
 node tests/smoke.mjs
 ```
 
+## Live preview
+
+https://moonrise-template.vercel.app
+
 ## Deploy notes for filled sites
 
-Filled copies are published by Moonrise (Vercel). This repo itself can also deploy as a static skeleton via Render (`render.yaml`) or Netlify (`_headers` / `_redirects`).
+Filled copies are published by Moonrise (Vercel). This repo deploys the empty skeleton to Vercel on every push to `main`. Render (`render.yaml`) and Netlify (`_headers` / `_redirects`) remain available.
 
 ## Assets
 
