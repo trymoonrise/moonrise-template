@@ -102,8 +102,9 @@
 .faq-answer-inner p {
   margin: 0;
   padding: 0 1.25rem 1.2rem;
-  color: var(--color-text-muted);
+  color: #1d1d1f;
   font-size: 0.98rem;
+  font-weight: 400;
   line-height: 1.55;
   opacity: 0;
   transform: translateY(-6px);
