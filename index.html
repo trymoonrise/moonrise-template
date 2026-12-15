@@ -518,44 +518,50 @@
     </aside>
   </div>
 
-    <footer class="site-footer" id="contact">
-    <div class="container footer-grid">
-      <div class="footer-brand">
-        <a class="logo logo-footer" href="./" data-ms-field="brand.logoText">Business</a>
-        <p class="footer-legal-name" data-ms-field="brand.legalName">Your Business</p>
-        <p class="footer-tagline" data-ms-field="footer.tagline"></p>
+  <footer class="site-footer" id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="logo logo-footer" href="./" data-ms-field="brand.logoText">Business</a>
+          <p class="footer-tagline" data-ms-field="footer.tagline">A local business ready to welcome customers.</p>
+          <span class="visually-hidden" data-ms-field="brand.legalName">Your Business</span>
+        </div>
+        <div class="footer-col">
+          <h3>Contact</h3>
+          <ul>
+            <li><a data-ms-field="contact.phoneHref" data-ms-as="href" href="tel:"><span data-ms-field="contact.phone"></span></a></li>
+            <li><a data-ms-field="contact.emailHref" data-ms-as="href" href="mailto:"><span data-ms-field="contact.email"></span></a></li>
+            <li><a data-ms-field="contact.mapsHref" data-ms-as="href" href="#visit" target="_blank" rel="noopener noreferrer"><span data-ms-field="contact.address"></span></a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Services</h3>
+          <ul data-ms-list="footer-services">
+            <li><a href="#services">Primary service</a></li>
+            <li><a href="#services">Second service</a></li>
+            <li><a href="#services">Third service</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Explore</h3>
+          <ul>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#reviews">Reviews</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#visit">Visit</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Legal</h3>
+          <ul>
+            <li><a href="privacy.html">Privacy</a></li>
+            <li><a href="terms.html">Terms</a></li>
+          </ul>
+        </div>
       </div>
-      <div>
-        <h3>Contact</h3>
-        <ul>
-          <li><a data-ms-field="contact.phoneHref" data-ms-as="href" href="tel:"><span data-ms-field="contact.phone"></span></a></li>
-          <li><a data-ms-field="contact.emailHref" data-ms-as="href" href="mailto:"><span data-ms-field="contact.email"></span></a></li>
-          <li><a data-ms-field="contact.mapsHref" data-ms-as="href" href="#visit" target="_blank" rel="noopener noreferrer"><span data-ms-field="contact.address"></span></a></li>
-        </ul>
-      </div>
-      <div>
-        <h3>Services</h3>
-        <ul data-ms-list="footer-services">
-          <li><a href="#services">Primary service</a></li>
-          <li><a href="#services">Second service</a></li>
-          <li><a href="#services">Third service</a></li>
-        </ul>
-      </div>
-      <div>
-        <h3>Explore</h3>
-        <ul>
-          <li><a href="#gallery">Gallery</a></li>
-          <li><a href="#reviews">Reviews</a></li>
-          <li><a href="#faq">FAQ</a></li>
-          <li><a href="#visit">Visit</a></li>
-        </ul>
-      </div>
-      <div>
-        <h3>Legal</h3>
-        <ul>
-          <li><a href="privacy.html">Privacy Policy</a></li>
-          <li><a href="terms.html">Terms of Service</a></li>
-        </ul>
+      <div class="footer-bottom">
+        <span data-ms-field="footer.copyright">© 2026 Your Business</span>
+        <span data-ms-field="footer.place"></span>
       </div>
     </div>
   </footer>

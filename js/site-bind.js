@@ -320,7 +320,21 @@ export function bindSiteData(data = siteData) {
   });
 
   setField(root, "visit.info", data.visitInfo || "");
-  setField(root, "footer.tagline", data.footerTagline || "");
+  const tagline =
+    data.footerTagline || brand.description || "A local business ready to welcome customers.";
+  setField(root, "footer.tagline", tagline);
+  const year = new Date().getFullYear();
+  const copyrightName = brand.legalName || brand.name || "Your Business";
+  setField(root, "footer.copyright", `© ${year} ${copyrightName}`);
+  const place =
+    (seo && seo.geoPlacename) ||
+    String(contact.address || "")
+      .split(",")
+      .map((part) => part.trim())
+      .filter(Boolean)
+      .slice(-2)
+      .join(", ");
+  setField(root, "footer.place", place);
   setField(root, "services.heading", data.servicesHeading || "Our services");
   setField(root, "services.subtitle", data.servicesSubtitle || "");
   setField(root, "services.label", data.servicesLabel || "Common requests");

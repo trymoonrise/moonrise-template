@@ -47,7 +47,7 @@ export const siteData = {
   },
   hours: [],
   visitInfo: "Visit us during open hours. Call ahead if you need a specific time.",
-  footerTagline: "",
+  footerTagline: "A local business ready to welcome customers.",
   servicesHeading: "Our services",
   servicesSubtitle: "Pick what you need, or just call — we are ready to help.",
   servicesLabel: "Common requests",
