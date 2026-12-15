@@ -92,6 +92,14 @@
   border-radius: 1rem;
 }
 
+.visit-hours[hidden] {
+  display: none !important;
+}
+
+.visit-nap p:has([data-ms-field]:empty) {
+  display: none;
+}
+
 .visit-hours li {
   display: flex;
   justify-content: space-between;

@@ -45,7 +45,11 @@ export const siteData = {
     latitude: "",
     longitude: "",
   },
-  hours: [],
+  hours: [
+    { days: "Mon–Fri", hours: "10:00 am – 7:00 pm" },
+    { days: "Saturday", hours: "9:00 am – 5:00 pm" },
+    { days: "Sunday", hours: "11:00 am – 4:00 pm" },
+  ],
   visitInfo: "Visit us during open hours. Call ahead if you need a specific time.",
   footerTagline: "A local business ready to welcome customers.",
   servicesHeading: "Our services",
