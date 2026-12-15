@@ -48,11 +48,32 @@ function setField(root, key, value) {
   });
 }
 
-function starString(rating) {
+const REVIEW_AVATAR_COUNT = 8;
+const STAR_PATH =
+  "M12 2.4l2.72 5.52 6.08.88-4.4 4.28 1.04 6.08L12 16.36l-5.44 2.8 1.04-6.08-4.4-4.28 6.08-.88L12 2.4z";
+
+function avatarSrcForAuthor(author, index) {
+  const seed = `${String(author || "customer").trim().toLowerCase()}|${index}`;
+  let hash = 0;
+  for (let i = 0; i < seed.length; i += 1) {
+    hash = (hash * 31 + seed.charCodeAt(i)) >>> 0;
+  }
+  const n = (hash % REVIEW_AVATAR_COUNT) + 1;
+  return `assets/avatars/avatar-${n}.svg`;
+}
+
+function starsMarkup(rating) {
   const n = Number(rating);
   if (!Number.isFinite(n) || n <= 0) return "";
   const filled = Math.max(1, Math.min(5, Math.round(n)));
-  return "★".repeat(filled) + "☆".repeat(5 - filled);
+  let html = "";
+  for (let i = 1; i <= 5; i += 1) {
+    const on = i <= filled ? " is-filled" : "";
+    html +=
+      `<svg class="star${on}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">` +
+      `<path d="${STAR_PATH}"/></svg>`;
+  }
+  return html;
 }
 
 function renderHours(root, hours) {
@@ -196,7 +217,7 @@ function renderReviews(root, reviews) {
   const mapsUrl = reviews?.mapsUrl || "";
   if (track) {
     track.replaceChildren();
-    items.forEach((item) => {
+    items.forEach((item, index) => {
       const article = document.createElement("article");
       article.className = "review-slide";
       article.setAttribute("data-carousel-slide", "");
@@ -208,7 +229,14 @@ function renderReviews(root, reviews) {
       const avatar = document.createElement("span");
       avatar.className = "review-slide-avatar";
       avatar.setAttribute("aria-hidden", "true");
-      avatar.textContent = String(item.author || "?").trim().charAt(0).toUpperCase() || "?";
+      const avatarImg = document.createElement("img");
+      avatarImg.src = avatarSrcForAuthor(item.author, index);
+      avatarImg.alt = "";
+      avatarImg.width = 44;
+      avatarImg.height = 44;
+      avatarImg.loading = "lazy";
+      avatarImg.decoding = "async";
+      avatar.appendChild(avatarImg);
       const meta = document.createElement("span");
       meta.className = "review-author-meta";
       const name = document.createElement("span");
@@ -217,9 +245,9 @@ function renderReviews(root, reviews) {
       const stars = document.createElement("span");
       stars.className = "stars";
       stars.setAttribute("aria-hidden", "true");
-      const ratingStars = starString(item.rating);
-      stars.textContent = ratingStars || "";
-      if (!ratingStars) stars.hidden = true;
+      const ratingStars = starsMarkup(item.rating);
+      if (ratingStars) stars.innerHTML = ratingStars;
+      else stars.hidden = true;
       meta.append(name, stars);
       footer.append(avatar, meta);
       article.append(quote, footer);
