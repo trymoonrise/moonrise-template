@@ -94,43 +94,43 @@ function renderHours(root, hours) {
   if (wrap) wrap.hidden = !(hours && hours.length);
 }
 
-function servicePreviewHtml(index) {
-  const kind = (index % 3) + 1;
-  if (kind === 1) {
-    return (
-      '<span class="browse-preview" aria-hidden="true">' +
-      '<span class="browse-preview-stage browse-preview--1">' +
-      '<span class="browse-preview-search">Nearby</span>' +
-      '<span class="browse-preview-pin"></span>' +
-      '<span class="browse-preview-pin"></span>' +
-      '<span class="browse-preview-pin"></span>' +
-      '<span class="browse-preview-cta">Get a visit</span>' +
-      "</span></span>"
-    );
-  }
-  if (kind === 2) {
-    return (
-      '<span class="browse-preview" aria-hidden="true">' +
-      '<span class="browse-preview-stage browse-preview--2">' +
-      '<span class="browse-preview-slide"></span>' +
-      "</span></span>"
-    );
-  }
+function illustrationFamily(category) {
+  const c = String(category || "").toLowerCase();
+  if (/electric|wiring|volt|lighting|panel/.test(c)) return "electrical";
+  if (/barber|hair|salon|beauty|spa|nail|wax|groom/.test(c)) return "barber";
+  if (/baker|pastry|bread|cake|cafe|coffee|restaurant|food|pizza|grill|deli|cater/.test(c))
+    return "bakery";
+  if (/plumb|drain|pipe|sewer|faucet/.test(c)) return "plumbing";
+  if (/auto|car\b|mechanic|tire|detail|oil change|vehicle/.test(c)) return "auto";
+  if (/clean|janitor|maid|pressure wash|housekeep/.test(c)) return "cleaning";
+  if (/gym|fitness|yoga|trainer|crossfit|pilates/.test(c)) return "fitness";
+  if (/law|attorney|legal|account|tax|insurance|real estate|dentist|doctor|clinic|vet|consult/.test(c))
+    return "professional";
+  return "general";
+}
+
+function illustrationSrc(category, index) {
+  const family = illustrationFamily(category);
+  const slot = (Number(index) % 3) + 1;
+  return `assets/illustrations/${family}-${slot}.svg`;
+}
+
+function servicePreviewHtml(category, index) {
+  const src = illustrationSrc(category, index);
   return (
     '<span class="browse-preview" aria-hidden="true">' +
-    '<span class="browse-preview-stage browse-preview--3">' +
-    '<span class="browse-preview-metric">4.9</span>' +
-    '<span class="browse-preview-stars" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span>' +
-    '<span class="browse-preview-bar"><i></i></span>' +
-    '<span class="browse-preview-caption">Trusted locally</span>' +
+    '<span class="browse-preview-stage">' +
+    `<img src="${src}" alt="" width="240" height="180" loading="lazy" decoding="async" />` +
     "</span></span>"
   );
 }
 
-function renderServices(root, services) {
+function renderServices(root, services, category) {
   const grid = root.querySelector('[data-ms-list="services"]');
   const catalog = root.querySelector('[data-ms-list="service-catalog"]');
   const footer = root.querySelector('[data-ms-list="footer-services"]');
+  const section = root.querySelector("#services");
+  if (section) section.setAttribute("data-browse-family", illustrationFamily(category));
   if (grid) {
     grid.replaceChildren();
     (services || []).forEach((svc, index) => {
@@ -143,7 +143,7 @@ function renderServices(root, services) {
       const blurb = svc.copy || "";
       const num = String(index + 1).padStart(2, "0");
       btn.innerHTML =
-        servicePreviewHtml(index) +
+        servicePreviewHtml(category, index) +
         '<span class="browse-copy">' +
         `<span class="browse-index">${num}</span>` +
         '<span class="browse-title"></span>' +
@@ -394,7 +394,7 @@ export function bindSiteData(data = siteData) {
   }
 
   renderHours(root, data.hours || []);
-  renderServices(root, data.services || []);
+  renderServices(root, data.services || [], brand.category || "");
   renderGallery(root, data.gallery || []);
   renderReviews(root, { ...reviews, mapsUrl: reviews.mapsUrl || contact.mapsUrl || "" });
   renderFaq(root, data.faq || []);
